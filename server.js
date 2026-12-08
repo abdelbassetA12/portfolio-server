@@ -75,7 +75,14 @@ app.use(
 
 app.use("/api/projects", projectRoutes);
 app.use("/api/auth", authRoutes);
- 
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "trading-bot",
+    websocket: true,
+    trading: "spot"
+  });
+});
 
  
 
